@@ -9,7 +9,7 @@ void print_usage()
     cerr << "usage: life FILE GENERATIONS [--wrap]" << endl;
 }
 // 引数をチェックする関数、順序は固定（簡単のため）
-bool parce_arg(int argc, char *argv[], string &file, int &gen, bool &wrap)
+bool parse_arg(int argc, char *argv[], string &file, int &gen, bool &wrap)
 {
     // 引数の数を確認、3か4でなければ、不整合
     if (argc != 3 && argc != 4)
@@ -58,7 +58,7 @@ int main(int argc, char *argv[])
     int gen;
     string file;
     bool wrap;
-    if (!parce_arg(argc, argv, file, gen, wrap))
+    if (!parse_arg(argc, argv, file, gen, wrap))
     {
         print_usage();
         return 1;
