@@ -2,6 +2,7 @@
 #include <string>
 #include <vector>
 #include <exception>
+#include <fstream>
 
 using namespace std;
 
@@ -64,7 +65,17 @@ int main(int argc, char *argv[])
         print_usage();
         return 1;
     }
-    cout << "correct" << endl;
-    cout << "FILE: " << file << " gen: " << gen << " wrap:" << wrap << endl;
+    //cout << "FILE: " << file << " gen: " << gen << " wrap:" << wrap << endl;
+    //ファイルをひらく開けないならエラー
+    ifstream fin(file);
+    if(!fin) cerr << "error: cannot open <FILE>" << endl;
+    //入力ファイルから入力を取得する。
+    int H,W;
+    fin >> H >> W;
+    vector<string> board(W,"");
+    for(int i = 0; i < H; i++){
+        fin >> board[i];
+        cout << board[i] << endl;
+    }
     return 0;
 }
