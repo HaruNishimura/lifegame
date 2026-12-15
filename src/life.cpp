@@ -55,8 +55,8 @@ bool parse_arg(int argc, char *argv[], string &file, int &gen, bool &wrap)
     return true;
 }
 //盤面を表示する関数
-void print_borad(const vector<string>& borad){
-    for(string line : borad) cout << line << endl;
+void print_board(const vector<string>& borad){
+    for(const string& line : borad) cout << line << endl;
 }
 
 int main(int argc, char *argv[])
@@ -84,6 +84,6 @@ int main(int argc, char *argv[])
     vector<string> board(H,"");
     for(int i = 0; i < H; i++) fin >> board[i];
     //盤面を表示
-    print_borad(board);
+    print_board(board);
     return 0;
 }
