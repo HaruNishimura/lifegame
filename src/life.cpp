@@ -54,6 +54,10 @@ bool parse_arg(int argc, char *argv[], string &file, int &gen, bool &wrap)
     wrap = temp_wrap;
     return true;
 }
+//盤面を表示する関数
+void print_borad(const vector<string>& borad){
+    for(string line : borad) cout << line << endl;
+}
 
 int main(int argc, char *argv[])
 {
@@ -68,14 +72,18 @@ int main(int argc, char *argv[])
     //cout << "FILE: " << file << " gen: " << gen << " wrap:" << wrap << endl;
     //ファイルをひらく開けないならエラー
     ifstream fin(file);
-    if(!fin) cerr << "error: cannot open <FILE>" << endl;
+    if(!fin){
+        cerr << "error: cannot open " << file << endl;
+        return 1;
+    } 
+
     //入力ファイルから入力を取得する。
     int H,W;
     fin >> H >> W;
-    vector<string> board(W,"");
-    for(int i = 0; i < H; i++){
-        fin >> board[i];
-        cout << board[i] << endl;
-    }
+    //盤面データを取得
+    vector<string> board(H,"");
+    for(int i = 0; i < H; i++) fin >> board[i];
+    //盤面を表示
+    print_borad(board);
     return 0;
 }
