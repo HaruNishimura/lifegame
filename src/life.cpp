@@ -59,6 +59,23 @@ void print_board(const vector<string>& borad){
     for(const string& line : borad) cout << line << endl;
 }
 
+//周囲８マスのうち、生存マスの数を返す関数(現時点ではwrapを考慮しない)
+int count_neighbors(const vector<string>& board, int i, int j, bool wrap){
+    int life_cnt = 0;
+    //盤面の高さと幅
+    int H = board.size();
+    int W = board[0].size();
+    for(int di = -1;di <= 1; di++){
+        for(int dj = -1; dj <= 1; dj++){
+            //自身はカウントしない
+            if(dj == 0 && di == 0) continue;
+            //カウント先が盤面内に収まるか判定
+            if(0 <= i+di && i+di < H && 0 <= j+dj && j+dj < W && board[i+di][j+dj] == '#') life_cnt++;
+        }
+    }
+    return life_cnt;
+}
+
 int main(int argc, char *argv[])
 {
     int gen;
@@ -85,5 +102,12 @@ int main(int argc, char *argv[])
     for(int i = 0; i < H; i++) fin >> board[i];
     //盤面を表示
     print_board(board);
+    //それぞれのマスが隣接する生存マスを計算
+    for(int i = 0; i < H;i++){
+        for(int j = 0; j < W;j++){
+            cout << count_neighbors(board,i,j,wrap);
+        }
+        cout << endl;
+    }
     return 0;
 }
