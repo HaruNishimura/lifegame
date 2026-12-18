@@ -76,6 +76,24 @@ int count_neighbors(const vector<string>& board, int i, int j, bool wrap){
     return life_cnt;
 }
 
+//新しい盤面をつくる関数
+vector<string> step(const vector<string>& board, bool wrap){
+    int H = board.size(), W = board[0].size();
+    //コンストラクタで、同じベクトル型を指定して、コピーを作成
+    vector<string> new_board(board);
+    //i,j番目のマスの生存マスの隣接数を数えて、当該のマスが生存しているかどうかを判定する
+    for(int i = 0; i < H; i++){
+        for(int j = 0; j < W; j++){
+            bool is_alive = board[i][j] == '#';
+            int cnt = count_neighbors(board,i,j,wrap);
+            if ((cnt == 2 || cnt == 3) && is_alive) new_board[i][j] = '#';
+            else if(cnt == 3 && !is_alive) new_board[i][j] = '#';
+            else new_board[i][j] = '.';
+        }
+    }
+    return new_board;
+}
+
 int main(int argc, char *argv[])
 {
     int gen;
@@ -100,14 +118,11 @@ int main(int argc, char *argv[])
     //盤面データを取得
     vector<string> board(H,"");
     for(int i = 0; i < H; i++) fin >> board[i];
-    //盤面を表示
-    print_board(board);
-    //それぞれのマスが隣接する生存マスを計算
-    for(int i = 0; i < H;i++){
-        for(int j = 0; j < W;j++){
-            cout << count_neighbors(board,i,j,wrap);
-        }
-        cout << endl;
+    //すべての世代の盤面を表示
+    for(int i = 0; i <= gen; i++){
+        cout << "gen: " << i << endl;
+        print_board(board);
+        board = step(board,wrap);
     }
     return 0;
 }
