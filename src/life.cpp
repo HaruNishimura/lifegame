@@ -55,8 +55,8 @@ bool parse_arg(int argc, char *argv[], string &file, int &gen, bool &wrap)
     return true;
 }
 //盤面を表示する関数
-void print_board(const vector<string>& borad){
-    for(const string& line : borad) cout << line << endl;
+void print_board(const vector<string>& board){
+    for(const string& line : board) cout << line << endl;
 }
 
 //周囲８マスのうち、生存マスの数を返す関数(現時点ではwrapを考慮しない)
