@@ -61,7 +61,7 @@ void print_board(const vector<string>& board){
     for(const string& line : board) cout << line << endl;
 }
 
-//周囲８マスのうち、生存マスの数を返す関数(現時点ではwrapを考慮しない)
+//周囲８マスのうち、生存マスの数を返す関数
 int count_neighbors(const vector<string>& board, int i, int j, bool wrap){
     int life_cnt = 0;
     //盤面の高さと幅
@@ -125,7 +125,7 @@ int main(int argc, char *argv[])
     for(int i = 0; i < H; i++) fin >> board[i];
     print_board(board);
     //すべての世代の盤面を表示
-    for(int i = 0; i <= gen; i++){
+    for(int i = 0; i < gen; i++){
         //盤面を更新
         board = step(board,wrap);
         //スレッドスリープ
