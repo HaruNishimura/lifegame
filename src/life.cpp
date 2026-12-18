@@ -123,6 +123,7 @@ int main(int argc, char *argv[])
     //盤面データを取得
     vector<string> board(H,"");
     for(int i = 0; i < H; i++) fin >> board[i];
+    cout << "\033[2J\033[3J\033[H" << flush;
     print_board(board);
     //すべての世代の盤面を表示
     for(int i = 0; i < gen; i++){
