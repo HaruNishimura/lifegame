@@ -3,6 +3,8 @@
 #include <vector>
 #include <exception>
 #include <fstream>
+#include <thread>
+#include <chrono>
 
 using namespace std;
 
@@ -121,11 +123,16 @@ int main(int argc, char *argv[])
     //盤面データを取得
     vector<string> board(H,"");
     for(int i = 0; i < H; i++) fin >> board[i];
+    print_board(board);
     //すべての世代の盤面を表示
     for(int i = 0; i <= gen; i++){
-        cout << "gen: " << i << endl;
-        print_board(board);
+        //盤面を更新
         board = step(board,wrap);
+        //スレッドスリープ
+        this_thread::sleep_for(chrono::milliseconds(100));
+        //画面を更新
+        cout << "\033[2J\033[3J\033[H" << flush;
+        print_board(board);
     }
     return 0;
 }
