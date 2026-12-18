@@ -69,8 +69,11 @@ int count_neighbors(const vector<string>& board, int i, int j, bool wrap){
         for(int dj = -1; dj <= 1; dj++){
             //自身はカウントしない
             if(dj == 0 && di == 0) continue;
+            //wrapが有効なとき、循環するように設定
+            int ref_i = i+di, ref_j = j+dj;
+            if(wrap) ref_i = (ref_i + H) % H, ref_j = (ref_j + W) % W;
             //カウント先が盤面内に収まるか判定
-            if(0 <= i+di && i+di < H && 0 <= j+dj && j+dj < W && board[i+di][j+dj] == '#') life_cnt++;
+            if(0 <= ref_i && ref_i < H && 0 <= ref_j && ref_j < W && board[ref_i][ref_j] == '#') life_cnt++;
         }
     }
     return life_cnt;
